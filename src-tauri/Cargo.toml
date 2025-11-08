@@ -1,0 +1,25 @@
+[package]
+name = "hdd-metadata-manager"
+version = "0.1.0"
+description = "하드디스크 메타데이터 관리 시스템"
+authors = ["you"]
+license = ""
+repository = ""
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "1.5", features = [] }
+
+[dependencies]
+tauri = { version = "1.5", features = ["dialog-open", "fs-all", "shell-open"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+rusqlite = { version = "0.30", features = ["bundled"] }
+walkdir = "2.4"
+chrono = { version = "0.4", features = ["serde"] }
+reqwest = { version = "0.11", features = ["json", "blocking"] }
+tokio = { version = "1", features = ["full"] }
+anyhow = "1.0"
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]
